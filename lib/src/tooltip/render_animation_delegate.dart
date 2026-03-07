@@ -215,8 +215,13 @@ class _RenderAnimationDelegate extends _RenderPositionDelegate {
       // proper compositing and boundary handling for scrollable content.
       // Create transformation matrix
       final transform = Matrix4.identity()
-        ..translate(scaleOrigin.dx, scaleOrigin.dy)
-        ..scale(_scaleAnimation.value);
+        ..translateByDouble(scaleOrigin.dx, scaleOrigin.dy, 0, 1)
+        ..scaleByDouble(
+          _scaleAnimation.value,
+          _scaleAnimation.value,
+          1,
+          1,
+        );
 
       // Paint children with transform
       // Using pushTransform instead of direct canvas operations to maintain

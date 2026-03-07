@@ -35,8 +35,8 @@ class _DetailState extends State<Detail> {
     super.dispose();
   }
 
-  void _onShowcaseFinished() {
-    debugPrint("Showcase tour finished!");
+  void _onShowcaseFinished(String scope) {
+    debugPrint("Showcase tour finished for $scope!");
   }
 
   void _onShowcaseDismissed(GlobalKey? dismissedAt) {

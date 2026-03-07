@@ -28,6 +28,7 @@ import 'package:flutter/widgets.dart';
 
 import '../models/flutter_inherited_data.dart';
 import '../models/linked_showcase_data_model.dart';
+import '../models/showcase_pointer.dart';
 import '../models/tooltip_action_config.dart';
 import '../tooltip/tooltip.dart';
 import '../utils/overlay_manager.dart';
@@ -35,6 +36,7 @@ import '../utils/target_position_service.dart';
 import '../widget/floating_action_widget.dart';
 import '../widget/tooltip_action_button_widget.dart';
 import 'showcase.dart';
+import 'showcase_pointer_widget.dart';
 import 'showcase_service.dart';
 import 'showcase_view.dart';
 import 'target_widget.dart';
@@ -299,61 +301,111 @@ class ShowcaseController {
 
     tooltipWidgets = isScrollRunning
         ? [Center(child: config.scrollLoadingWidget)]
-        : [
-            TargetWidget(
-              offset: rectBound.topLeft,
-              size: size,
-              onTap: _getOnTargetTap,
-              radius: config.targetBorderRadius,
-              onDoubleTap: config.onTargetDoubleTap,
-              onLongPress: config.onTargetLongPress,
-              shapeBorder: config.targetShapeBorder,
-              disableDefaultChildGestures: config.disableDefaultTargetGestures,
-              targetPadding: config.targetPadding,
-            ),
-            ToolTipWrapper(
-              title: config.title,
-              titleTextAlign: config.titleTextAlign,
-              description: config.description,
-              descriptionTextAlign: config.descriptionTextAlign,
-              titleAlignment: config.titleAlignment,
-              descriptionAlignment: config.descriptionAlignment,
-              titleTextStyle: config.titleTextStyle,
-              descTextStyle: config.descTextStyle,
-              container: config.container,
-              tooltipBackgroundColor: config.tooltipBackgroundColor,
-              textColor: config.textColor,
-              showArrow: config.showArrow,
-              onTooltipTap: config.disposeOnTap ?? config.onToolTipClick != null
-                  ? _getOnTooltipTap
-                  : null,
-              tooltipPadding: config.tooltipPadding,
-              disableMovingAnimation: config.disableMovingAnimation ??
-                  showcaseView.disableMovingAnimation,
-              disableScaleAnimation: (config.disableScaleAnimation ??
-                      showcaseView.disableScaleAnimation) ||
-                  config.container != null,
-              movingAnimationDuration: config.movingAnimationDuration,
-              tooltipBorderRadius: config.tooltipBorderRadius,
-              scaleAnimationDuration: config.scaleAnimationDuration,
-              scaleAnimationCurve: config.scaleAnimationCurve,
-              scaleAnimationAlignment: config.scaleAnimationAlignment,
-              tooltipPosition: config.tooltipPosition,
-              titlePadding: config.titlePadding,
-              descriptionPadding: config.descriptionPadding,
-              titleTextDirection: config.titleTextDirection,
-              descriptionTextDirection: config.descriptionTextDirection,
-              toolTipSlideEndDistance: config.toolTipSlideEndDistance,
-              toolTipMargin: config.toolTipMargin,
-              tooltipActionConfig: _getTooltipActionConfig(),
-              tooltipActions: _getTooltipActions(),
-              targetPadding: config.targetPadding,
-              targetTooltipGap: config.targetTooltipGap,
-              showcaseController: this,
-              semanticEnable: showcaseView.semanticEnable,
-            ),
-            if (_getFloatingActionWidget case final floatAction?) floatAction,
-          ];
+        : _buildActiveStepWidgets(
+            size: size,
+            rectBound: rectBound,
+            screenSize: screenSize,
+          );
+  }
+
+  List<Widget> _buildActiveStepWidgets({
+    required Size size,
+    required Rect rectBound,
+    required Size screenSize,
+  }) {
+    final targetWidget = TargetWidget(
+      offset: rectBound.topLeft,
+      size: size,
+      onTap: _getOnTargetTap,
+      radius: config.targetBorderRadius,
+      onDoubleTap: config.onTargetDoubleTap,
+      onLongPress: config.onTargetLongPress,
+      shapeBorder: config.targetShapeBorder,
+      disableDefaultChildGestures: config.disableDefaultTargetGestures,
+      targetPadding: config.targetPadding,
+    );
+
+    final widgets = <Widget>[];
+
+    if (config.stepType == ShowcaseStepType.combined) {
+      widgets.add(
+        ShowcasePointerWidget(
+          config: config.pointerConfig!,
+          showcaseController: this,
+          targetRect: rectBound,
+          screenSize: screenSize,
+        ),
+      );
+    }
+
+    widgets.add(targetWidget);
+
+    if (config.stepType == ShowcaseStepType.pointer) {
+      widgets.add(
+        ShowcasePointerWidget(
+          config: config.pointerConfig!,
+          showcaseController: this,
+          targetRect: rectBound,
+          screenSize: screenSize,
+        ),
+      );
+    }
+
+    if (_shouldShowTooltip) {
+      widgets.add(_buildTooltipWidget());
+    }
+
+    if (_getFloatingActionWidget case final floatAction?) {
+      widgets.add(floatAction);
+    }
+
+    return widgets;
+  }
+
+  bool get _shouldShowTooltip =>
+      config.stepType == ShowcaseStepType.tooltip ||
+      config.stepType == ShowcaseStepType.combined;
+
+  Widget _buildTooltipWidget() {
+    return ToolTipWrapper(
+      title: config.title,
+      titleTextAlign: config.titleTextAlign,
+      description: config.description,
+      descriptionTextAlign: config.descriptionTextAlign,
+      titleAlignment: config.titleAlignment,
+      descriptionAlignment: config.descriptionAlignment,
+      titleTextStyle: config.titleTextStyle,
+      descTextStyle: config.descTextStyle,
+      container: config.container,
+      tooltipBackgroundColor: config.tooltipBackgroundColor,
+      textColor: config.textColor,
+      showArrow: config.showArrow,
+      onTooltipTap: _getOnTooltipTap,
+      tooltipPadding: config.tooltipPadding,
+      disableMovingAnimation:
+          config.disableMovingAnimation ?? showcaseView.disableMovingAnimation,
+      disableScaleAnimation: (config.disableScaleAnimation ??
+              showcaseView.disableScaleAnimation) ||
+          config.container != null,
+      movingAnimationDuration: config.movingAnimationDuration,
+      tooltipBorderRadius: config.tooltipBorderRadius,
+      scaleAnimationDuration: config.scaleAnimationDuration,
+      scaleAnimationCurve: config.scaleAnimationCurve,
+      scaleAnimationAlignment: config.scaleAnimationAlignment,
+      tooltipPosition: config.tooltipPosition,
+      titlePadding: config.titlePadding,
+      descriptionPadding: config.descriptionPadding,
+      titleTextDirection: config.titleTextDirection,
+      descriptionTextDirection: config.descriptionTextDirection,
+      toolTipSlideEndDistance: config.toolTipSlideEndDistance,
+      toolTipMargin: config.toolTipMargin,
+      tooltipActionConfig: _getTooltipActionConfig(),
+      tooltipActions: _getTooltipActions(),
+      targetPadding: config.targetPadding,
+      targetTooltipGap: config.targetTooltipGap,
+      showcaseController: this,
+      semanticEnable: showcaseView.semanticEnable,
+    );
   }
 
   /// Moves to the next showcase if any are remaining. Called when a showcase
@@ -366,28 +418,40 @@ class ShowcaseController {
 
   /// Handles target tap behavior based on configuration.
   ///
-  /// If [Showcase.disposeOnTap] is true, dismisses the entire showcase,
-  /// otherwise advances.
+  /// Pointer-based steps always advance. Tooltip-only steps keep the
+  /// historical disposeOnTap behavior for backward compatibility.
   void _getOnTargetTap() {
-    if (config.disposeOnTap ?? false) {
-      showcaseView.dismiss();
-      assert(
-        config.onTargetClick != null,
-        'onTargetClick callback should be provided when disposeOnTap is true',
-      );
-      config.onTargetClick?.call();
-    } else {
-      (config.onTargetClick ?? _nextIfAny).call();
+    if (config.stepType == ShowcaseStepType.tooltip) {
+      if (config.disposeOnTap ?? false) {
+        showcaseView.dismiss();
+        assert(
+          config.onTargetClick != null,
+          'onTargetClick callback should be provided when disposeOnTap is true',
+        );
+        config.onTargetClick?.call();
+      } else {
+        (config.onTargetClick ?? _nextIfAny).call();
+      }
+      return;
     }
+
+    config.onTargetClick?.call();
+    _nextIfAny();
   }
 
   /// Handles tooltip tap behavior based on configuration.
   ///
-  /// If [Showcase.disposeOnTap] is true, dismisses the entire showcase before
-  /// executing callback.
+  /// Pointer-based steps always advance. Tooltip-only steps keep the
+  /// historical disposeOnTap behavior for backward compatibility.
   void _getOnTooltipTap() {
-    if (config.disposeOnTap ?? false) showcaseView.dismiss();
+    if (config.stepType == ShowcaseStepType.tooltip) {
+      if (config.disposeOnTap ?? false) showcaseView.dismiss();
+      config.onToolTipClick?.call();
+      return;
+    }
+
     config.onToolTipClick?.call();
+    _nextIfAny();
   }
 
   /// Retrieves tooltip action widgets based on configuration.

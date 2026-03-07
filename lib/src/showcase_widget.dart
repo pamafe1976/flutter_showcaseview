@@ -104,7 +104,7 @@ class ShowCaseWidget extends StatefulWidget {
   final WidgetBuilder builder;
 
   /// Triggered when all the showcases are completed.
-  final VoidCallback? onFinish;
+  final ValueChanged<String>? onFinish;
 
   /// Triggered when onDismiss is called
   final OnDismissCallback? onDismiss;
@@ -240,6 +240,10 @@ class ShowCaseWidgetState extends State<ShowCaseWidget> {
   void didUpdateWidget(covariant ShowCaseWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     _showcaseView
+      ..onFinish = widget.onFinish
+      ..onStart = widget.onStart
+      ..onComplete = widget.onComplete
+      ..onDismiss = widget.onDismiss
       ..autoPlay = widget.autoPlay
       ..autoPlayDelay = widget.autoPlayDelay
       ..enableAutoPlayLock = widget.enableAutoPlayLock

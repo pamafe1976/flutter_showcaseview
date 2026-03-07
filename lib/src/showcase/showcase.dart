@@ -22,6 +22,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../models/showcase_pointer.dart';
 import '../models/showcase_scope.dart';
 import '../models/tooltip_action_button.dart';
 import '../models/tooltip_action_config.dart';
@@ -113,12 +114,17 @@ class Showcase extends StatefulWidget {
     this.floatingActionWidget,
     this.targetTooltipGap = 10,
     this.scope,
+    this.stepType = ShowcaseStepType.tooltip,
+    this.pointerConfig,
   })  : container = null,
         showcaseKey = key,
         assert(
-          title != null || description != null,
-          "title and description both can't be null. If you don't want to "
-          "provide those then use Showcase.withWidget() constructor",
+          stepType == ShowcaseStepType.pointer ||
+              title != null ||
+              description != null,
+          "title and description both can't be null unless the showcase step "
+          'type is pointer. If you do not want to provide them then use '
+          'Showcase.withWidget() constructor or pass a pointerConfig.',
         ),
         assert(
           targetTooltipGap >= 0,
@@ -140,7 +146,12 @@ class Showcase extends StatefulWidget {
           onBarrierClick == null || disableBarrierInteraction == false,
           "can't use `onBarrierClick` & `disableBarrierInteraction` property "
           'at same time',
-        );
+        ),
+        assert(
+          stepType == ShowcaseStepType.tooltip || pointerConfig != null,
+          'pointerConfig is required when stepType uses a pointer renderer.',
+        ),
+        super(key: key);
 
   /// Creates a showcase with a completely custom tooltip widget.
   ///
@@ -203,6 +214,8 @@ class Showcase extends StatefulWidget {
     this.toolTipMargin = 14,
     this.targetTooltipGap = 10,
     this.scope,
+    this.stepType = ShowcaseStepType.tooltip,
+    this.pointerConfig,
   })  : showArrow = false,
         onToolTipClick = null,
         scaleAnimationDuration = const Duration(milliseconds: 300),
@@ -227,9 +240,9 @@ class Showcase extends StatefulWidget {
         descriptionTextDirection = null,
         showcaseKey = key,
         assert(
-          container != null,
-          'A container widget must be provided with this constructor. If '
-          'default showcase is desired then use Showcase() constructor',
+          stepType == ShowcaseStepType.pointer || container != null,
+          'A container widget must be provided with this constructor unless '
+          'the showcase step type is pointer.',
         ),
         assert(
           targetTooltipGap >= 0,
@@ -251,7 +264,12 @@ class Showcase extends StatefulWidget {
           onBarrierClick == null || disableBarrierInteraction == false,
           "can't use `onBarrierClick` & `disableBarrierInteraction` property "
           'at same time',
-        );
+        ),
+        assert(
+          stepType == ShowcaseStepType.tooltip || pointerConfig != null,
+          'pointerConfig is required when stepType uses a pointer renderer.',
+        ),
+        super(key: key);
 
   /// A key that is unique across the entire app.
   ///
@@ -267,6 +285,12 @@ class Showcase extends StatefulWidget {
 
   /// Target widget that will be showcased or highlighted
   final Widget child;
+
+  /// Defines how this showcase step should render inside the overlay flow.
+  final ShowcaseStepType stepType;
+
+  /// Configuration for pointer-style showcase steps.
+  final ShowcasePointerConfig? pointerConfig;
 
   /// Represents subject line of target widget
   final String? title;

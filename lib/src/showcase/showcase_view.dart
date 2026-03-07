@@ -101,16 +101,16 @@ class ShowcaseView {
   final String scope;
 
   /// Triggered when all the showcases are completed.
-  final VoidCallback? onFinish;
+  ValueChanged<String>? onFinish;
 
   /// Triggered when showcase view is dismissed.
-  final OnDismissCallback? onDismiss;
+  OnDismissCallback? onDismiss;
 
   /// Triggered every time on start of each showcase.
-  final OnShowcaseCallback? onStart;
+  OnShowcaseCallback? onStart;
 
   /// Triggered every time on completion of each showcase.
-  final OnShowcaseCallback? onComplete;
+  OnShowcaseCallback? onComplete;
 
   /// Whether all showcases will auto sequentially start
   /// having time interval of [autoPlayDelay].
@@ -184,7 +184,7 @@ class ShowcaseView {
   late final Map<GlobalKey, bool> _hideFloatingWidgetKeys;
 
   /// Stores functions to call when a onFinish event occurs.
-  final List<VoidCallback> _onFinishCallbacks = [];
+  final List<ValueChanged<String>> _onFinishCallbacks = [];
 
   /// Stores functions to call when a onDismiss event occurs.
   final List<OnDismissCallback> _onDismissCallbacks = [];
@@ -330,12 +330,12 @@ class ShowcaseView {
   }
 
   /// Adds a listener that will be called when the showcase tour is finished.
-  void addOnFinishCallback(VoidCallback listener) {
+  void addOnFinishCallback(ValueChanged<String> listener) {
     _onFinishCallbacks.add(listener);
   }
 
   /// Removes a listener that was previously added via [addOnFinishCallback].
-  void removeOnFinishCallback(VoidCallback listener) {
+  void removeOnFinishCallback(ValueChanged<String> listener) {
     _onFinishCallbacks.remove(listener);
   }
 
@@ -402,9 +402,9 @@ class ShowcaseView {
 
         if (_activeWidgetId! >= _ids!.length) {
           _cleanupAfterSteps();
-          onFinish?.call();
+          onFinish?.call(scope);
           for (final callback in _onFinishCallbacks) {
-            callback.call();
+            callback.call(scope);
           }
         } else {
           // Add a short delay before starting the next showcase to ensure proper state update
