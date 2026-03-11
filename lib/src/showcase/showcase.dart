@@ -88,6 +88,7 @@ class Showcase extends StatefulWidget {
     this.tooltipPadding =
         const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
     this.onToolTipClick,
+    this.advanceOnTooltipTap = true,
     this.targetPadding = EdgeInsets.zero,
     this.blurValue,
     this.targetBorderRadius,
@@ -195,6 +196,7 @@ class Showcase extends StatefulWidget {
     this.scrollLoadingWidget = Constants.defaultProgressIndicator,
     this.onTargetClick,
     this.disposeOnTap,
+    this.advanceOnTooltipTap = true,
     this.autoPlayDelay,
     this.movingAnimationDuration = Constants.defaultAnimationDuration,
     this.disableMovingAnimation,
@@ -381,6 +383,11 @@ class Showcase extends StatefulWidget {
 
   /// Triggered when default tooltip is tapped
   final VoidCallback? onToolTipClick;
+
+  /// Whether tapping inside the tooltip should advance to the next showcase.
+  ///
+  /// Defaults to `true`.
+  final bool advanceOnTooltipTap;
 
   /// Triggered when showcased target widget is tapped
   ///

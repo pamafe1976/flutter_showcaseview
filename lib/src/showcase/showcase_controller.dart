@@ -447,6 +447,9 @@ class ShowcaseController {
     if (config.stepType == ShowcaseStepType.tooltip) {
       if (config.disposeOnTap ?? false) showcaseView.dismiss();
       config.onToolTipClick?.call();
+      if (config.advanceOnTooltipTap && !(config.disposeOnTap ?? false)) {
+        _nextIfAny();
+      }
       return;
     }
 
