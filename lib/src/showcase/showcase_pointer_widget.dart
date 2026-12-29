@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/showcase_pointer.dart';
 import 'showcase_controller.dart';
@@ -125,8 +125,7 @@ class _ShowcasePointerWidgetState extends State<ShowcasePointerWidget>
                               maxHeight: _overlayIconBoxSize,
                             ),
                             child: Center(
-                              child:
-                                  _config.customIcon ?? _buildDefaultIcon(),
+                              child: _config.customIcon ?? _buildDefaultIcon(),
                             ),
                           ),
                         ),
@@ -144,10 +143,12 @@ class _ShowcasePointerWidgetState extends State<ShowcasePointerWidget>
   Offset _baseOffsetForTarget() {
     const maxOffset = (_overlayIconBoxSize / 2) + _overlayPadding;
 
-    var offsetX = widget.targetRect.left +
+    var offsetX =
+        widget.targetRect.left +
         (widget.targetRect.width / 2) -
         (widget.screenSize.width / 2);
-    var offsetY = widget.targetRect.top +
+    var offsetY =
+        widget.targetRect.top +
         (widget.targetRect.height / 2) -
         (widget.screenSize.height / 2);
 
@@ -180,8 +181,9 @@ class _ShowcasePointerWidgetState extends State<ShowcasePointerWidget>
   }
 
   Offset _messageOffset(BuildContext context) {
-    final alignment =
-        _config.messageAlignment.resolve(Directionality.of(context));
+    final alignment = _config.messageAlignment.resolve(
+      Directionality.of(context),
+    );
     final horizontalDistance = _config.iconSize * 1.6 + 16;
     final verticalDistance = _config.iconSize * 1.6 + 16;
     return Offset(
@@ -194,11 +196,15 @@ class _ShowcasePointerWidgetState extends State<ShowcasePointerWidget>
   Offset _gestureOffset(Size? targetSize) {
     final swipeFactor = _config.swipeTraversePercent / 100;
     final horizontalTravel =
-        ((targetSize?.width ?? _fallbackSwipeTravel) * swipeFactor)
-            .clamp(0, double.infinity);
+        ((targetSize?.width ?? _fallbackSwipeTravel) * swipeFactor).clamp(
+          0,
+          double.infinity,
+        );
     final verticalTravel =
-        ((targetSize?.height ?? _fallbackSwipeTravel) * swipeFactor)
-            .clamp(0, double.infinity);
+        ((targetSize?.height ?? _fallbackSwipeTravel) * swipeFactor).clamp(
+          0,
+          double.infinity,
+        );
     final t = _gestureController.value;
 
     switch (_config.gesture) {
@@ -237,8 +243,8 @@ class _ShowcasePointerWidgetState extends State<ShowcasePointerWidget>
 
   Widget _wrapMessage(BuildContext context) {
     final defaultStyle = DefaultTextStyle.of(context).style.copyWith(
-          decoration: TextDecoration.none,
-        );
+      decoration: TextDecoration.none,
+    );
     return DefaultTextStyle.merge(
       style: defaultStyle,
       child: IconTheme.merge(
@@ -272,13 +278,13 @@ class _ShowcasePointerWidgetState extends State<ShowcasePointerWidget>
     );
 
     Widget outlined(double dx, double dy) => Transform.translate(
-          offset: Offset(dx, dy),
-          child: Icon(
-            iconData,
-            size: _config.iconSize,
-            color: _config.iconOutlineColor ?? const Color(0xDD000000),
-          ),
-        );
+      offset: Offset(dx, dy),
+      child: Icon(
+        iconData,
+        size: _config.iconSize,
+        color: _config.iconOutlineColor ?? const Color(0xDD000000),
+      ),
+    );
 
     return Stack(
       alignment: Alignment.center,

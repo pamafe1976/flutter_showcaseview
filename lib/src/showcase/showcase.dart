@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/showcase_pointer.dart';
 import '../models/showcase_scope.dart';
@@ -85,8 +85,10 @@ class Showcase extends StatefulWidget {
     this.movingAnimationDuration = const Duration(milliseconds: 2000),
     this.disableMovingAnimation,
     this.disableScaleAnimation,
-    this.tooltipPadding =
-        const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+    this.tooltipPadding = const EdgeInsets.symmetric(
+      vertical: 8,
+      horizontal: 8,
+    ),
     this.onToolTipClick,
     this.advanceOnTooltipTap = true,
     this.targetPadding = EdgeInsets.zero,
@@ -118,42 +120,42 @@ class Showcase extends StatefulWidget {
     this.scope,
     this.stepType = ShowcaseStepType.tooltip,
     this.pointerConfig,
-  })  : container = null,
-        showcaseKey = key,
-        assert(
-          stepType == ShowcaseStepType.pointer ||
-              title != null ||
-              description != null,
-          "title and description both can't be null unless the showcase step "
-          'type is pointer. If you do not want to provide them then use '
-          'Showcase.withWidget() constructor or pass a pointerConfig.',
-        ),
-        assert(
-          targetTooltipGap >= 0,
-          'targetTooltipGap must be greater than 0',
-        ),
-        assert(
-          overlayOpacity >= 0.0 && overlayOpacity <= 1.0,
-          'overlay opacity must be between 0 and 1.',
-        ),
-        assert(
-          onTargetClick == null || disposeOnTap != null,
-          "`disposeOnTap` is required if you're using `onTargetClick`",
-        ),
-        assert(
-          disposeOnTap == null || onTargetClick != null,
-          "`onTargetClick` is required if you're using `disposeOnTap`",
-        ),
-        assert(
-          onBarrierClick == null || disableBarrierInteraction == false,
-          "can't use `onBarrierClick` & `disableBarrierInteraction` property "
-          'at same time',
-        ),
-        assert(
-          stepType == ShowcaseStepType.tooltip || pointerConfig != null,
-          'pointerConfig is required when stepType uses a pointer renderer.',
-        ),
-        super(key: key);
+  }) : container = null,
+       showcaseKey = key,
+       assert(
+         stepType == ShowcaseStepType.pointer ||
+             title != null ||
+             description != null,
+         "title and description both can't be null unless the showcase step "
+         'type is pointer. If you do not want to provide them then use '
+         'Showcase.withWidget() constructor or pass a pointerConfig.',
+       ),
+       assert(
+         targetTooltipGap >= 0,
+         'targetTooltipGap must be greater than 0',
+       ),
+       assert(
+         overlayOpacity >= 0.0 && overlayOpacity <= 1.0,
+         'overlay opacity must be between 0 and 1.',
+       ),
+       assert(
+         onTargetClick == null || disposeOnTap != null,
+         "`disposeOnTap` is required if you're using `onTargetClick`",
+       ),
+       assert(
+         disposeOnTap == null || onTargetClick != null,
+         "`onTargetClick` is required if you're using `disposeOnTap`",
+       ),
+       assert(
+         onBarrierClick == null || disableBarrierInteraction == false,
+         "can't use `onBarrierClick` & `disableBarrierInteraction` property "
+         'at same time',
+       ),
+       assert(
+         stepType == ShowcaseStepType.tooltip || pointerConfig != null,
+         'pointerConfig is required when stepType uses a pointer renderer.',
+       ),
+       super(key: key);
 
   /// Creates a showcase with a completely custom tooltip widget.
   ///
@@ -220,60 +222,60 @@ class Showcase extends StatefulWidget {
     this.scope,
     this.stepType = ShowcaseStepType.tooltip,
     this.pointerConfig,
-  })  : showArrow = false,
-        onToolTipClick = null,
-        scaleAnimationDuration = const Duration(milliseconds: 300),
-        scaleAnimationCurve = Curves.decelerate,
-        scaleAnimationAlignment = null,
-        disableScaleAnimation = null,
-        title = null,
-        description = null,
-        titleTextAlign = TextAlign.start,
-        descriptionTextAlign = TextAlign.start,
-        titleAlignment = Alignment.center,
-        descriptionAlignment = Alignment.center,
-        titleTextStyle = null,
-        descTextStyle = null,
-        tooltipBackgroundColor = Colors.white,
-        textColor = Colors.black,
-        tooltipBorderRadius = null,
-        tooltipPadding = const EdgeInsets.symmetric(vertical: 8),
-        titlePadding = null,
-        descriptionPadding = null,
-        titleTextDirection = null,
-        descriptionTextDirection = null,
-        showcaseKey = key,
-        assert(
-          stepType == ShowcaseStepType.pointer || container != null,
-          'A container widget must be provided with this constructor unless '
-          'the showcase step type is pointer.',
-        ),
-        assert(
-          targetTooltipGap >= 0,
-          'targetTooltipGap must be greater than 0',
-        ),
-        assert(
-          overlayOpacity >= 0.0 && overlayOpacity <= 1.0,
-          'overlay opacity must be between 0 and 1.',
-        ),
-        assert(
-          onTargetClick == null || disposeOnTap != null,
-          "`disposeOnTap` is required if you're using `onTargetClick`",
-        ),
-        assert(
-          disposeOnTap == null || onTargetClick != null,
-          "`onTargetClick` is required if you're using `disposeOnTap`",
-        ),
-        assert(
-          onBarrierClick == null || disableBarrierInteraction == false,
-          "can't use `onBarrierClick` & `disableBarrierInteraction` property "
-          'at same time',
-        ),
-        assert(
-          stepType == ShowcaseStepType.tooltip || pointerConfig != null,
-          'pointerConfig is required when stepType uses a pointer renderer.',
-        ),
-        super(key: key);
+  }) : showArrow = false,
+       onToolTipClick = null,
+       scaleAnimationDuration = const Duration(milliseconds: 300),
+       scaleAnimationCurve = Curves.decelerate,
+       scaleAnimationAlignment = null,
+       disableScaleAnimation = null,
+       title = null,
+       description = null,
+       titleTextAlign = TextAlign.start,
+       descriptionTextAlign = TextAlign.start,
+       titleAlignment = Alignment.center,
+       descriptionAlignment = Alignment.center,
+       titleTextStyle = null,
+       descTextStyle = null,
+       tooltipBackgroundColor = Colors.white,
+       textColor = Colors.black,
+       tooltipBorderRadius = null,
+       tooltipPadding = const EdgeInsets.symmetric(vertical: 8),
+       titlePadding = null,
+       descriptionPadding = null,
+       titleTextDirection = null,
+       descriptionTextDirection = null,
+       showcaseKey = key,
+       assert(
+         stepType == ShowcaseStepType.pointer || container != null,
+         'A container widget must be provided with this constructor unless '
+         'the showcase step type is pointer.',
+       ),
+       assert(
+         targetTooltipGap >= 0,
+         'targetTooltipGap must be greater than 0',
+       ),
+       assert(
+         overlayOpacity >= 0.0 && overlayOpacity <= 1.0,
+         'overlay opacity must be between 0 and 1.',
+       ),
+       assert(
+         onTargetClick == null || disposeOnTap != null,
+         "`disposeOnTap` is required if you're using `onTargetClick`",
+       ),
+       assert(
+         disposeOnTap == null || onTargetClick != null,
+         "`onTargetClick` is required if you're using `disposeOnTap`",
+       ),
+       assert(
+         onBarrierClick == null || disableBarrierInteraction == false,
+         "can't use `onBarrierClick` & `disableBarrierInteraction` property "
+         'at same time',
+       ),
+       assert(
+         stepType == ShowcaseStepType.tooltip || pointerConfig != null,
+         'pointerConfig is required when stepType uses a pointer renderer.',
+       ),
+       super(key: key);
 
   /// A key that is unique across the entire app.
   ///
@@ -581,8 +583,9 @@ class _ShowcaseState extends State<Showcase> {
   @override
   void initState() {
     super.initState();
-    _showCaseWidgetManager =
-        ShowcaseService.instance.getScope(scope: _scopeName);
+    _showCaseWidgetManager = ShowcaseService.instance.getScope(
+      scope: _scopeName,
+    );
     ShowcaseController.register(
       id: _uniqueId,
       key: widget.showcaseKey,
@@ -635,7 +638,7 @@ class _ShowcaseState extends State<Showcase> {
           context,
           shouldUpdateOverlay:
               _showCaseWidgetManager.showcaseView.getActiveShowcaseKey ==
-                  widget.showcaseKey,
+              widget.showcaseKey,
         );
     return widget.child;
   }

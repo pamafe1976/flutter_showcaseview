@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 enum ShowcaseStepType { tooltip, pointer, combined }
 
@@ -16,7 +16,7 @@ enum ShowcasePointerGestureType {
 class ShowcasePointerConfig {
   const ShowcasePointerConfig({
     this.gesture = ShowcasePointerGestureType.swipeRight,
-    this.swipeCycleDuration = const Duration(milliseconds: 1000),
+    this._swipeCycleDuration = const Duration(seconds: 1),
     this.swipeTraversePercent = 60,
     this.iconSize = 60,
     this.iconColor,
@@ -30,17 +30,13 @@ class ShowcasePointerConfig {
     this.messageOffset = Offset.zero,
     this.customIcon,
     this.limitToChildBounds = false,
-  })  : assert(
-          swipeTraversePercent >= 0 && swipeTraversePercent <= 100,
-          'swipeTraversePercent must be between 0 and 100',
-        ),
-        assert(
-          swipeCycleDuration > Duration.zero,
-          'swipeCycleDuration must be positive',
-        );
+  }) : assert(
+         swipeTraversePercent >= 0 && swipeTraversePercent <= 100,
+         'swipeTraversePercent must be between 0 and 100',
+       );
 
   final ShowcasePointerGestureType gesture;
-  final Duration swipeCycleDuration;
+  final Duration _swipeCycleDuration;
   final double swipeTraversePercent;
   final double iconSize;
   final Color? iconColor;
@@ -54,4 +50,16 @@ class ShowcasePointerConfig {
   final Offset messageOffset;
   final Widget? customIcon;
   final bool limitToChildBounds;
+
+  // Dart no admite comparar duraciones en un constructor const.
+  Duration get swipeCycleDuration {
+    if (_swipeCycleDuration <= Duration.zero) {
+      throw ArgumentError.value(
+        _swipeCycleDuration,
+        'swipeCycleDuration',
+        'La duración del gesto debe ser positiva',
+      );
+    }
+    return _swipeCycleDuration;
+  }
 }
